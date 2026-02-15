@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700;800&display=swap');
+
+:root {
+    --n-0: hsl(0, 0%, 100%);
+    --n-300: hsl(252, 6%, 83%);
+    --n-500: hsl(245, 15%, 58%);
+    --n-700: hsl(245, 19%, 35%);
+    --n-900: hsl(248, 70%, 10%);
+    --orange-500: hsl(7, 88%, 67%);
+    --orange-700: hsl(7, 71%, 60%);
+    --glass: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inconsolata', monospace;
+    background-color: var(--n-900);
+    background-image: url("./assets/images/background-desktop.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--n-0);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Layers */
+.bg-decoration { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.line-pattern { width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+.squiggly-top { position: absolute; top: 5%; right: 0; }
+.squiggly-bottom { position: absolute; bottom: 0; left: 0; }
+
+.app-header { margin-top: 2rem; z-index: 10; }
+.app-container { width: 100%; max-width: 850px; padding: 2.5rem 1rem; z-index: 10; text-align: center; }
+
+.panel-intro h1 { font-size: clamp(1.8rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+.panel-intro p { color: var(--n-300); font-size: 1.25rem; margin-bottom: 3rem; }
+
+/* Form Elements */
+.ticket-form { max-width: 460px; margin: 0 auto; text-align: left; }
+.form-control { margin-bottom: 1.5rem; }
+.label-text { display: block; margin-bottom: 0.6rem; font-size: 1.2rem; }
+
+.input-field {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--glass);
+    border: 1px solid var(--n-500);
+    border-radius: 12px;
+    color: var(--n-0);
+    font-family: inherit;
+    font-size: 1.1rem;
+    transition: 0.2s;
+}
+.input-field:hover { background: rgba(255, 255, 255, 0.15); }
+.input-field:focus { outline: none; border-color: var(--n-0); background: rgba(255, 255, 255, 0.2); }
+
+/* Upload Area */
+.upload-zone {
+    border: 2px dashed var(--n-700);
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: var(--glass);
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+.upload-zone:hover { background: rgba(255, 255, 255, 0.12); }
+.upload-icon-box { background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 8px; display: inline-block; margin-bottom: 10px; }
+.avatar-preview-img { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; margin-bottom: 10px; }
+
+/* Ticket Display */
+.ticket-display {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 3rem auto;
+}
+.ticket-base { width: 100%; }
+.ticket-content-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; padding: 1.5rem 1.5rem 1.5rem 3.5rem; text-align: left; }
+.ticket-main { flex: 4; display: flex; flex-direction: column; justify-content: space-between; }
+.ticket-stub { flex: 1; display: flex; align-items: center; justify-content: center; }
+.ticket-serial { writing-mode: vertical-rl; transform: rotate(180deg); color: var(--n-500); font-size: 1.8rem; letter-spacing: 2px; }
+
+.ticket-user-info { display: flex; align-items: center; gap: 1rem; }
+.ticket-user-img { width: 60px; height: 60px; border-radius: 12px; }
+.text-glow { background: linear-gradient(to right, var(--n-0), var(--orange-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.email-ref { color: var(--orange-500); }
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--orange-500);
+    color: var(--n-900);
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-primary:hover { background-color: var(--orange-700); }
+
+.hidden { display: none !important; }
+.error-text { color: var(--orange-500); font-size: 0.85rem; margin-top: 0.5rem; display: flex; align-items: center; gap: 6px; }
+
+.attribution { margin-top: auto; padding: 2rem 0; font-size: 12px; z-index: 10; }
+.attribution a { color: var(--orange-500); text-decoration: none; }

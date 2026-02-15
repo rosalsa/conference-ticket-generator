@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Conference Ticket Generator | Salsa Project</title>
+</head>
+<body>
+    <div class="bg-decoration" aria-hidden="true">
+        <img src="./assets/images/pattern-lines.svg" class="line-pattern" alt="">
+        <img src="./assets/images/pattern-squiggly-line-top.svg" class="squiggly-top" alt="">
+        <img src="./assets/images/pattern-squiggly-line-bottom-desktop.svg" class="squiggly-bottom" alt="">
+    </div>
+
+    <header class="app-header">
+        <img src="./assets/images/logo-full.svg" alt="Coding Conf Logo" class="app-logo" />
+    </header>
+
+    <main class="app-container">
+        <section id="panel-register" class="content-panel">
+            <div class="panel-intro">
+                <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+                <p>Secure your spot at next year's biggest coding conference.</p>
+            </div>
+
+            <form id="conf-registration" class="ticket-form" novalidate>
+                <div class="form-control">
+                    <label class="label-text">Upload Avatar</label>
+                    <div class="upload-zone" id="avatar-zone" tabindex="0">
+                        <input type="file" id="avatar-file" accept="image/png, image/jpeg" hidden />
+                        
+                        <div id="ui-empty" class="upload-ui-state">
+                            <div class="upload-icon-box">
+                                <img src="./assets/images/icon-upload.svg" alt="Upload">
+                            </div>
+                            <p>Drag and drop or click to upload</p>
+                        </div>
+
+                        <div id="ui-success" class="upload-ui-state hidden">
+                            <img src="" alt="Preview" class="avatar-preview-img" id="avatar-preview">
+                            <div class="upload-action-btns">
+                                <button type="button" class="btn-secondary" id="remove-avatar">Remove image</button>
+                                <button type="button" class="btn-ghost" id="change-avatar">Change image</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-feedback" id="avatar-feedback">
+                        <img src="./assets/images/icon-info.svg" alt="info">
+                        <span class="feedback-text">Upload your photo (JPG or PNG, max size: 500KB).</span>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label for="reg-name" class="label-text">Full Name</label>
+                    <input type="text" id="reg-name" class="input-field" placeholder="Jonatan Kristof" />
+                    <p class="error-text hidden"><img src="./assets/images/icon-info.svg" alt=""> Name is required</p>
+                </div>
+
+                <div class="form-control">
+                    <label for="reg-email" class="label-text">Email Address</label>
+                    <input type="email" id="reg-email" class="input-field" placeholder="example@email.com" />
+                    <p class="error-text hidden"><img src="./assets/images/icon-info.svg" alt=""> Please enter a valid email address</p>
+                </div>
+
+                <div class="form-control">
+                    <label for="reg-github" class="label-text">GitHub Username</label>
+                    <input type="text" id="reg-github" class="input-field" placeholder="@yourusername" />
+                    <p class="error-text hidden"><img src="./assets/images/icon-info.svg" alt=""> GitHub username is required</p>
+                </div>
+
+                <button type="submit" class="btn-primary">Generate My Ticket</button>
+            </form>
+        </section>
+
+        <section id="panel-ticket" class="content-panel hidden">
+            <div class="panel-intro">
+                <h2>Congrats, <span class="text-glow" id="header-user-name"></span>! Your ticket is ready.</h2>
+                <p class="success-desc">We've emailed your ticket to <span class="email-ref" id="header-user-email"></span> and will send updates in the run up to the event.</p>
+            </div>
+
+            <div class="ticket-display">
+                <img src="./assets/images/pattern-ticket.svg" alt="Ticket" class="ticket-base">
+                <div class="ticket-content-wrapper">
+                    <div class="ticket-main">
+                        <img src="./assets/images/logo-full.svg" alt="Conf Logo" class="ticket-logo" />
+                        <p class="ticket-date"><span id="live-date"></span> / Austin, TX</p>
+                        
+                        <div class="ticket-user-info">
+                            <img src="" alt="" class="ticket-user-img" id="final-avatar" />
+                            <div class="ticket-user-meta">
+                                <h3 id="final-name"></h3>
+                                <div class="ticket-github-link">
+                                    <img src="./assets/images/icon-github.svg" alt="GitHub">
+                                    <span id="final-github"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-stub">
+                        <span class="ticket-serial" id="final-serial"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="attribution">
+        Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+        Coded by <a href="https://rosalsa.rf.gd/">Salsa</a>.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
